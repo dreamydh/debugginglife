@@ -4,15 +4,22 @@ import { slugifyStr } from "./slugify";
 import config from "@/config";
 
 function getPostPathSegments(filePath: string | undefined): string[] {
-  return (
+  const segments =
     filePath
       ?.replace(BLOG_PATH, "")
       .split("/")
       .filter(path => path !== "")
       .filter(path => !path.startsWith("_"))
       .slice(0, -1)
-      .map(segment => slugifyStr(segment)) ?? []
-  );
+      .map(segment => slugifyStr(segment)) ?? [];
+
+  // Strip leading locale directory ("en" or "ko") so URLs stay clean:
+  // src/content/posts/en/foo.md -> /posts/foo
+  // src/content/posts/ko/foo.md -> /ko/posts/foo
+  if (segments[0] === "en" || segments[0] === "ko") {
+    return segments.slice(1);
+  }
+  return segments;
 }
 
 function getIdSlug(id: string): string {

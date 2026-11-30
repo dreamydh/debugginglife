@@ -27,6 +27,20 @@ const pathWithoutTrailingSlash =
 
 const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 
+const otherLocale = locale === "ko" ? "en" : "ko";
+const switchableTopPaths = new Set([
+  "/",
+  "/posts",
+  "/tags",
+  "/about",
+  "/archives",
+  "/search",
+]);
+const switchTargetPath = switchableTopPaths.has(currentPath)
+  ? currentPath.replace(/^\//, "")
+  : "";
+const languageSwitchHref = getRelativeLocaleUrl(otherLocale, switchTargetPath);
+
 const isActive = (path: string) => {
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
@@ -143,6 +157,16 @@ const isActive = (path: string) => {
             </li>
           )
         }
+        <li class="col-span-2 flex items-center justify-center sm:col-span-1">
+          <a
+            href={languageSwitchHref}
+            class="focus-outline hover:text-accent rounded border border-border px-2 py-0.5 text-xs font-semibold tracking-wide"
+            aria-label={locale === "ko" ? "Switch to English" : "한국어로 전환"}
+            title={locale === "ko" ? "Switch to English" : "한국어로 전환"}
+          >
+            {locale === "ko" ? "EN" : "KO"}
+          </a>
+        </li>
         {
           features.lightAndDarkMode && (
             <li class="col-span-1 flex items-center justify-center">

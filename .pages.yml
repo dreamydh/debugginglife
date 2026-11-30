@@ -6,10 +6,10 @@ media:
     categories: [image]
 
 content:
-  - name: posts
-    label: Blog Posts
+  - name: posts-en
+    label: Posts (EN)
     type: collection
-    path: src/content/posts
+    path: src/content/posts/en
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       fields: [title, pubDatetime, draft]
@@ -51,8 +51,53 @@ content:
         label: Content
         type: rich-text
 
-  - name: about
-    label: About Page
+  - name: posts-ko
+    label: Posts (KO)
+    type: collection
+    path: src/content/posts/ko
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, pubDatetime, draft]
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: pubDatetime
+        label: 발행일시
+        type: date
+        required: true
+        options:
+          time: true
+      - name: description
+        label: 요약
+        type: text
+        required: true
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+        default:
+          - others
+      - name: featured
+        label: 추천 글
+        type: boolean
+        default: false
+      - name: draft
+        label: 임시저장 (Draft)
+        type: boolean
+        default: false
+      - name: ogImage
+        label: 커버 / OG 이미지
+        type: image
+        options:
+          media: images
+      - name: body
+        label: 본문
+        type: rich-text
+
+  - name: about-en
+    label: About (EN)
     type: file
     path: src/content/pages/about.md
     fields:
@@ -65,4 +110,20 @@ content:
         type: text
       - name: body
         label: Content
+        type: rich-text
+
+  - name: about-ko
+    label: About (KO)
+    type: file
+    path: src/content/pages/about-ko.md
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: description
+        label: 요약
+        type: text
+      - name: body
+        label: 본문
         type: rich-text
