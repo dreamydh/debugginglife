@@ -1,7 +1,5 @@
 ---
-import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import avatarImg from "@/assets/images/debugging-life-avatar.jpg";
 import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
@@ -66,17 +64,9 @@ const isActive = (path: string) => {
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute flex items-center gap-2.5 py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      <Image
-        src={avatarImg}
-        alt=""
-        width={32}
-        height={32}
-        class="border-border size-8 shrink-0 rounded-full border bg-white object-cover"
-        loading="eager"
-      />
-      <span>{site.title}</span>
+      {site.title}
     </a>
     <nav
       id="nav-menu"
