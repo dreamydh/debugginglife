@@ -8,8 +8,6 @@ tags:
   - Green card
   - California
   - 캘리포니아
-  - 아마존
-  - Amazon
   - ds-260
   - EB2
 featured: true
