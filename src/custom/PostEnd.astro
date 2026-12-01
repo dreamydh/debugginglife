@@ -3,9 +3,46 @@
 // previous/next links. Add comments, a newsletter form or an author bio
 // here; use `post` to skip some posts. This file is yours: AstroPaper
 // never changes it after release.
+import { Image } from "astro:assets";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import type { CollectionEntry } from "astro:content";
+import avatarImg from "@/assets/images/debugging-life-avatar.jpg";
+import config from "@/config";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const isKo = locale === "ko";
+const aboutHref = getRelativeLocaleUrl(locale, "about");
 ---
+
+<aside
+  class="border-border bg-muted/30 my-8 flex flex-col items-start gap-4 rounded-xl border p-5 sm:flex-row sm:items-center"
+  aria-label={isKo ? "작성자 소개" : "About the author"}
+>
+  <a href={aboutHref} class="shrink-0">
+    <Image
+      src={avatarImg}
+      alt={isKo ? "Debugging Life 아바타" : "Debugging Life avatar"}
+      width={64}
+      height={64}
+      class="border-border size-16 rounded-full border bg-white object-cover shadow-xs"
+    />
+  </a>
+  <div class="min-w-0">
+    <p class="font-semibold">
+      <a href={aboutHref} class="hover:text-accent transition-colors">
+        {config.site.title}
+      </a>
+    </p>
+    <p class="text-foreground/80 mt-1 text-sm leading-relaxed">
+      {
+        isKo
+          ? "소프트웨어 개발, 해외 생활, 그리고 일상의 다양한 문제들을 디버깅하며 얻은 경험과 기록을 나눕니다."
+          : "Sharing experiences and notes from debugging software development, life abroad, and everyday challenges."
+      }
+    </p>
+  </div>
+</aside>
