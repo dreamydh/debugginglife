@@ -7,7 +7,6 @@ description: >-
 tags:
   - NIW
   - California
-  - Amazon
   - immigration
   - i-140
   - ds-260
