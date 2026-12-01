@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import avatarImg from "@/assets/images/debugging-life-avatar.jpg";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
@@ -35,25 +37,37 @@ const homePath = getRelativeLocaleUrl(locale, "");
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Debugging Life
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <Image
+          src={avatarImg}
+          alt="Debugging Life 아바타"
+          width={112}
+          height={112}
+          class="border-border size-24 shrink-0 rounded-full border bg-white object-cover shadow-xs sm:size-28"
+          loading="eager"
         />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+        <div>
+          <h1 class="my-2 inline-block text-4xl font-bold sm:my-4 sm:text-5xl">
+            Debugging Life
+          </h1>{" "}
+          <a
+            target="_blank"
+            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+            class="inline-block"
+            aria-label="RSS Feed"
+            title="RSS Feed"
+          >
+            <IconRss
+              width={20}
+              height={20}
+              class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+            />
+            <span class="sr-only">RSS Feed</span>
+          </a>
 
-      <p>개발, 해외 생활, 그리고 일상의 문제들을 디버깅하는 기록입니다.</p>
+          <p>개발, 해외 생활, 그리고 일상의 문제들을 디버깅하는 기록입니다.</p>
+        </div>
+      </div>
       {
         socials.length > 0 && (
           <div class="mt-4 flex max-sm:flex-col sm:items-center">
