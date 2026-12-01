@@ -30,6 +30,7 @@ export default defineAstroPaperConfig({
   socials: [],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
+    { name: "threads", url: "https://www.threads.net/intent/post?url=" },
     { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },
     { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
