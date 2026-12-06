@@ -35,8 +35,8 @@ Great places for local tips, secondhand deals, school/doctor reviews, and settli
 
 - **[Mijunmo (Naver Cafe)](https://cafe.naver.com/f-e/cafes/10854519):** Massive community covering US relocation, moving sales, visas, and green cards.
 - **[SFKorean](https://www.sfkorean.com/):** Major Korean community portal for the San Francisco Bay Area (local news, jobs, housing, classifieds).
-- **[SVKorean](https://www.svkorean.com/):** Silicon Valley–focused Korean community (San Jose, Sunnyvale, Santa Clara, and surrounding areas).
 - **[MissyUSA](https://www.missyusa.com/):** One of the largest US-wide Korean living communities, packed with practical info on parenting, education, shopping deals, restaurants, and expat life.
+- **[MissyUSA San Jose Community](https://www.missyusa.com/):** The Northern California / San Jose local community section on MissyUSA — great for local Q&A, school and doctor reviews, rentals, and flea-market listings in Silicon Valley.
 
 ### Real Estate & Housing
 
